@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: marcsellocorp-bot-conf
-  namespace: marcsellocorp-bot
+  namespace: app-marcsellocorp-bot
   labels:
     app: marcsellocorp-bot
 data:

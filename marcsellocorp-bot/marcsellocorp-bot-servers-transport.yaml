@@ -1,0 +1,11 @@
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: marcsellocorp-bot-transport
+  namespace: app-marcsellocorp-bot
+spec:
+  forwardingTimeouts:
+    dialTimeout: 10
+    readTimeout: 240
+    writeTimeout: 240
+    idleConnTimeout: 240

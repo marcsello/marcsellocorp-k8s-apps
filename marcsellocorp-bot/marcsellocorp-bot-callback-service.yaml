@@ -2,7 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   name: marcsellocorp-bot-callback-svc
-  namespace: marcsellocorp-bot
+  namespace: app-marcsellocorp-bot
+  annotations:
+    traefik.ingress.kubernetes.io/service.serverstransport: "app-marcsellocorp-bot_marcsellocorp-bot-transport@kubernetescrd"
   labels:
     app: marcsellocorp-bot
 spec:

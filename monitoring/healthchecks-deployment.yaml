@@ -4,7 +4,7 @@ metadata:
   labels:
     app: healthchecks
   name: healthchecks
-  namespace: monitoring
+  namespace: app-monitoring
 spec:
   revisionHistoryLimit: 2
   replicas: 1

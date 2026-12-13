@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: telegraf-config-file
-  namespace: monitoring
+  namespace: app-monitoring
 data:
   telegraf.conf: |+
     [agent]

@@ -2,12 +2,12 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: grafana-ingress
-  namespace: monitoring
+  namespace: app-monitoring
   annotations:
     cert-manager.io/cluster-issuer: "letsencrypt"
     cert-manager.io/revision-history-limit: "2"
 spec:
-  ingressClassName: "nginx"
+  ingressClassName: "traefik"
   tls:
     - hosts:
         - grafana.monitoring.k8s.marcsello.com

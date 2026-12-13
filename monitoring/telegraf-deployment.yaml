@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: telegraf
-  namespace: monitoring
+  namespace: app-monitoring
   labels:
     app: telegraf
 spec:

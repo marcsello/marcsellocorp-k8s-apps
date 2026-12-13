@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: drone-platform
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+  sources:
+    - repoURL: https://charts.drone.io
+      chart: drone
+      targetRevision: "0.6.5" # Drone does not seem to like to update their charts, so see values.yaml
+      helm:
+        valueFiles:
+        - $values/drone-platform/values.yaml
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-apps.git
+      targetRevision: HEAD
+      path: drone-platform/resources
+    - ref: values
+      repoURL: https://github.com/marcsello/marcsellocorp-k8s-apps.git
+      targetRevision: HEAD
+  destination:
+    name: in-cluster
+    namespace: app-drone-platform
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

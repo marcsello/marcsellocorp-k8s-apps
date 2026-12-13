@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: ttaproxy-conf
-  namespace: monitoring
+  namespace: app-monitoring
   labels:
     app: ttaproxy
 data:

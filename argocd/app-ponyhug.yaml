@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ponyhug
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+  sources:
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-apps.git
+      targetRevision: HEAD
+      path: ponyhug
+  destination:
+    name: in-cluster
+    namespace: app-ponyhug
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

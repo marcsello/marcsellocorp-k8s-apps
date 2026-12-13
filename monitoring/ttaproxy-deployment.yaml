@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ttaproxy
-  namespace: monitoring
+  namespace: app-monitoring
   labels:
     app: ttaproxy
 spec:

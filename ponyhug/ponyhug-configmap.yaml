@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: ponyhug-backend-conf
-  namespace: ponyhug
+  namespace: app-ponyhug
   labels:
     app: ponyhug-backend
 data:

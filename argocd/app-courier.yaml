@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: courier
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+  sources:
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-apps.git
+      targetRevision: HEAD
+      path: courier
+  destination:
+    name: in-cluster
+    namespace: app-courier
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

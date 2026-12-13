@@ -3,7 +3,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: marcsellocorp-bot-redis
-  namespace: marcsellocorp-bot
+  namespace: app-marcsellocorp-bot
   labels:
     app: marcsellocorp-bot-redis
 spec:

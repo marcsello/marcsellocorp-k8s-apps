@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: healthchecks-conf
-  namespace: monitoring
+  namespace: app-monitoring
   labels:
     app: healthchecks
 data:

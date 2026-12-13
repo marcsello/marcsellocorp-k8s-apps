@@ -1,0 +1,47 @@
+# Apply this file manually to bootstrap the marcsellocorp-k8s-system applications
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+  name: apps
+  namespace: argocd
+spec:
+  description: Applications from marcsellocorp-k8s-apps
+  clusterResourceWhitelist:
+  - group: ""
+    kind: Namespace
+  destinations:
+  - name: in-cluster
+    namespace: 'argocd'
+    server: https://kubernetes.default.svc
+  - name: in-cluster
+    namespace: 'app-*'
+    server: https://kubernetes.default.svc
+  namespaceResourceWhitelist:
+  - group: '*'
+    kind: '*'
+  sourceRepos:
+  # the main source
+  - "https://github.com/marcsello/marcsellocorp-k8s-apps.git"
+  # helm repos referenced by the above
+  # Can be updated via `grep -r repoURL | grep -v 'marcsellocorp-k8s-apps.git' |awk '{print $NF}' | sort | uniq`
+  - "https://charts.drone.io"
+
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: marcsellocorp-k8s-apps
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: apps
+  sources:
+    - repoURL: https://github.com/marcsello/marcsellocorp-k8s-apps.git
+      targetRevision: HEAD
+      path: argocd
+  destination:
+    name: in-cluster
+    namespace: argocd
