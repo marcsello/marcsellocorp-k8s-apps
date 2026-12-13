@@ -1,4 +1,4 @@
-# Apply this file manually to bootstrap the marcsellocorp-k8s-system applications
+# Apply this file manually to bootstrap the marcsellocorp-k8s-apps applications
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
